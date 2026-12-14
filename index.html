@@ -105,6 +105,31 @@ body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,
 .post .ty .twin{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
 .post .ty .twin img{background:var(--fill-strong);aspect-ratio:12/5;object-fit:cover}
 .post .src{margin-top:32px;padding-top:16px;border-top:1px solid var(--line-normal)}
+/* 로드맵 보기 */
+.post .rm{margin:20px 0}
+.post .rm-bar{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.post .rm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.post .rm-chips button{height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line-normal);background:var(--bg-normal);color:var(--label-neutral);font:inherit;font-size:13px;line-height:1;cursor:pointer}
+.post .rm-chips button[aria-pressed=true]{background:var(--label-normal);border-color:var(--label-normal);color:var(--bg-normal);font-weight:700}
+.post .pg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--label-alternative);font-variant-numeric:tabular-nums;flex:none}
+.post .pg b{color:var(--label-normal)}
+.post .pgb{display:flex}
+.post .pgb button{width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.post .pgb i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--primary-normal);color:var(--static-white)}
+.post .pgb button+button i{border-left:1px solid var(--primary-heavy)}
+.post .pgb button:disabled{cursor:default}
+.post .pgb button:disabled i{opacity:.4}
+.post .rm-sc{overflow-x:auto;overscroll-behavior-x:contain;background:var(--fill-strong);cursor:grab}
+.post .rm-sc.drag{cursor:grabbing;user-select:none}
+.post .rm-sc img{height:360px;width:auto;max-width:none}
+.post .rm-sc:focus-visible,.post .rm-chips button:focus-visible,.post .pgb button:focus-visible{outline:2px solid var(--primary-normal);outline-offset:2px}
+.post .rm-tip{margin:8px 0 0}
+.post.t .rm-bar{flex-wrap:wrap}
+.post.t .rm-chips button{height:32px;border-radius:16px;padding:0 14px;font-size:14px}
+.post.t .pgb button{width:44px;height:44px}
+.post.t .pgb button:first-child{justify-content:flex-end}
+.post.t .pgb button:last-child{justify-content:flex-start}
+.post.t .rm-sc img{height:240px}
 /* 터치 */
 .post.t{padding:0 16px}
 .post.t .ph{padding:16px 0}
@@ -151,6 +176,23 @@ body{background:var(--bg-normal);color:var(--label-normal)}
 {
 const SRC=k=>"images/"+k+".jpg";
 const I=k=>`<img data-k="${k}" alt="">`;
+const RMS=[['12.17',290],['1.21',4700],['2.18',6500],['24주년',7779]];
+const RM=()=>`<div class="rm"><div class="rm-bar"><div class="rm-chips" role="group" aria-label="로드맵 날짜로 이동">${RMS.map((s,i)=>`<button type="button" aria-pressed="${i==0}">${s[0]}</button>`).join('')}</div><div class="pg"><span><b>1</b>/${RMS.length}</span><span class="pgb"><button type="button" aria-label="이전 날짜" disabled><i><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></i></button><button type="button" aria-label="다음 날짜"><i><svg width="12" height="12" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></i></button></span></div></div><div class="rm-sc" tabindex="0" aria-label="전체 로드맵, 옆으로 밀어서 이동">${I('r_full')}</div><p class="sm rm-tip">옆으로 밀거나 날짜를 눌러 이동해요</p></div>`;
+const initRM=root=>root.querySelectorAll('.rm').forEach(rm=>{
+ const sc=rm.querySelector('.rm-sc'),img=sc.querySelector('img'),chips=[...rm.querySelectorAll('.rm-chips button')],[pv,nx]=rm.querySelectorAll('.pgb button'),cnt=rm.querySelector('.pg b');
+ img.draggable=false;
+ const s=()=>(img.clientHeight||1)/850;
+ const idx=()=>{if(sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4)return RMS.length-1;const x=sc.scrollLeft/s()+200;let i=0;RMS.forEach((v,j)=>{if(x>=v[1])i=j});return i};
+ const upd=()=>{const i=idx();chips.forEach((c,j)=>c.setAttribute('aria-pressed',j==i));cnt.textContent=i+1;pv.disabled=i==0;nx.disabled=i==RMS.length-1};
+ const go=i=>sc.scrollTo({left:Math.max(0,RMS[i][1]*s()-12),behavior:'smooth'});
+ chips.forEach((c,j)=>c.onclick=()=>go(j));pv.onclick=()=>go(Math.max(0,idx()-1));nx.onclick=()=>go(Math.min(RMS.length-1,idx()+1));
+ sc.addEventListener('scroll',upd,{passive:true});img.complete?upd():img.addEventListener('load',upd);
+ sc.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();nx.click()}else if(e.key=='ArrowLeft'){e.preventDefault();pv.click()}});
+ let dn=null;
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')return;dn={x:e.clientX,l:sc.scrollLeft};sc.classList.add('drag');sc.setPointerCapture(e.pointerId)});
+ sc.addEventListener('pointermove',e=>{if(dn)sc.scrollLeft=dn.l-(e.clientX-dn.x)});
+ const end=()=>{dn=null;sc.classList.remove('drag')};sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
+});
 const SRC_OFF='https://maplestory.nexon.com/promotion/event/2026/20261112/event01';
 const head=(t,badge)=>`<div class="ph"><h1 class="tt"><span class="bdg">공지</span><span>${t}</span></h1><div class="meta"><b>게임TF</b><span>2026.12.14 10:30</span></div></div>`;
 const src=()=>`<div class="src sm">정리 출처: <a href="${SRC_OFF}">넥슨 SELECTION 쇼케이스 페이지</a>, 쇼케이스 방송 화면과 로드맵<br>세부 수치와 날짜는 넥슨 공식 공지에서 바뀔 수 있어요</div>`;
@@ -168,7 +210,7 @@ const CARDS=[
 const A=t=>head('SELECTION 쇼케이스 한눈에 보기')+`<div class="kv">${I('o_kv')}</div><div class="bo">
 <p class="lead">최고 레벨이 350으로 열리고, 직업을 바꿀 수 있게 돼요.</p>
 <p class="sub">12월 12일 킨텍스에서 열린 겨울 쇼케이스 SELECTION의 핵심만 모았어요.</p>
-<div class="${t?'wide':'im'}">${I('r_full')}</div>
+${RM()}
 <h2>꼭 알아야 할 8가지</h2>
 <div class="cards">${CARDS.map(c=>`<div class="card"><div class="th">${I(c[0])}</div><h3>${c[1]}${c[5]?'<span class="bdg new">NEW</span>':''}</h3><div class="dt">${c[2]}</div><div class="ds">${c[3]}<br>${c[4]}</div></div>`).join('')}</div>
 <h2>그 밖의 개편</h2>
@@ -208,7 +250,7 @@ const B=t=>head('작년 CROWN과 올해 SELECTION, 뭐가 달라졌나')+`<div c
 ${t?`<div class="cmp">${CMP.map(r=>`<div><b>${r[0]}</b><span class="o"><span class="w">작년</span><span>${r[1].replace(/<br>/g,', ')}</span></span><span class="n2"><span class="w y">올해</span><span>${r[2].replace(/<br>/g,', ')}</span></span></div>`).join('')}</div>`
 :`<table><colgroup><col class="c1"><col><col></colgroup><thead><tr><th>항목</th><th>2025 CROWN</th><th>2026 SELECTION</th></tr></thead><tbody>${CMP.map(r=>`<tr><td class="k">${r[0]}</td><td class="o">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`}
 <h2>올해 로드맵</h2>
-<div class="${t?'wide':'im'}">${I('r_full')}</div>
+${RM()}
 <div class="src sm">작년 내용 출처: 2025.12.15 넥슨 CROWN 쇼케이스 발표 보도<br>올해 내용 출처: <a href="${SRC_OFF}">넥슨 SELECTION 쇼케이스 페이지</a>, 쇼케이스 방송 화면과 로드맵<br>세부 수치와 날짜는 넥슨 공식 공지에서 바뀔 수 있어요</div></div>`;
 
 /* 시안 C: 로드맵 타임라인 */
@@ -228,7 +270,7 @@ const C=t=>head('SELECTION 업데이트 일정 정리 (12월~4월)')+`<div class
 <ul><li>사막에 눈이 내리면: 8주 진행, 이후 1달은 체인지 버닝으로 이어져요</li><li>버닝 4종: 하이퍼 버닝 MAX, 버닝 비욘드 MAX, 아이템 버닝 PLUS, 챌섭 전용 HEXA 버닝</li><li>챌린저스 월드 시즌 5: 3개월</li></ul>
 <div class="bn">${I('b_winter')}${I('b_chal5')}</div>
 <h2>전체 로드맵 원본</h2>
-<div class="${t?'wide':'im'}">${I('r_full')}</div>
+${RM()}
 ${src()}</div>`.replace(/<small>(목|수)<\/small>/g,'<small>$1요일</small>');
 
 /* 시안 D: 유형별 */
@@ -258,6 +300,7 @@ const draw=()=>{
   view.setAttribute('aria-labelledby','tab-'+cur);
   view.querySelectorAll('img[data-k]').forEach(im=>{im.src=SRC(im.dataset.k);im.alt=ALT[im.dataset.k]||'';im.loading='lazy'});
   vt.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>go(i,true)});
+  initRM(view);
 };
 const go=(i,user)=>{if(i==cur&&!user)return;cur=i;draw();if(user){scrollTo(0,0);vt.children[i].focus();try{history.replaceState(null,'','#'+keyOf(i))}catch(e){}}};
 vt.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go((cur+(e.key=='ArrowRight'?1:3))%4,true)}});
