@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메이플스토리 SELECTION 쇼케이스 정리</title>
+<meta name="claude:search" content="메이플스토리 겨울 쇼케이스 SELECTION 정리 페이지예요. 한눈에 요약, 작년 CROWN과 올해 비교, 업데이트 일정, 유형별 가이드 4개 탭을 바꿔 가며 읽어요. 디시인사이드 갤러리 공지에 아이프레임으로 넣는 게시글 형태이고 화면 폭에 따라 PC와 모바일 배치로 바뀌어요.">
+<style>
+
+:root{
+--primary-normal:#3C46A0;--primary-strong:#29367C;--primary-heavy:#1D2761;
+--label-normal:#171719;--label-neutral:#47484C;--label-alternative:#858588;--label-assistive:#C7C8C9;
+--bg-normal:#FFFFFF;--bg-alternative:#F7F7F8;
+--fill-normal:#F4F4F5;--fill-strong:#E8E8EA;
+--line-normal:#E0E0E2;--line-neutral:#E8E8EA;--line-alternative:#F4F4F5;
+--accent-navy:#3C46A0;--accent-navy-subtle:#F2F4FB;--accent-bg-redorange:#F03C23;--status-negative:#D53F47;
+--static-white:#FFFFFF;
+}
+.dark{
+--primary-normal:#3C46A0;--primary-strong:#4B58A7;--primary-heavy:#3C46A0;
+--label-normal:#F7F7F8;--label-neutral:#C7C8C9;--label-alternative:#A0A1A5;--label-assistive:#74767B;
+--bg-normal:#0F0F10;--bg-alternative:#141415;
+--fill-normal:#2E2F32;--fill-strong:#323439;
+--line-normal:#36383C;--line-neutral:#323439;--line-alternative:#2E2F32;
+--accent-navy:#8692D5;--accent-navy-subtle:#1D2135;--accent-bg-redorange:#F03C23;--status-negative:#DE5E67;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-0.03em;background:#F4F4F5;color:#171719}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* 게시글 본문 시안 (DC_DS 토큰) */
+.post{background:var(--bg-normal);color:var(--label-normal);letter-spacing:-0.03em}
+.post .ph{padding:20px 0 16px;border-bottom:1px solid var(--line-normal);margin:0 0 20px}
+.post .tt{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;line-height:1.4;font-weight:700}
+.post .bdg{flex:none;display:inline-block;height:18px;line-height:18px;padding:0 5px;font-size:10px;font-weight:700;color:var(--static-white);background:var(--primary-normal)}
+.post .bdg.new{background:var(--accent-bg-redorange)}
+.post .meta{display:flex;gap:8px;margin-top:8px;font-size:12px;color:var(--label-alternative)}
+.post .meta b{color:var(--label-neutral)}
+.post .bo{font-size:15px;line-height:1.75}
+.post p{margin:0 0 12px}
+.post h2{font-size:16px;line-height:1.45;font-weight:700;margin:32px 0 12px}
+.post h3{font-size:15px;line-height:1.45;font-weight:700;margin:0}
+.post img{display:block;width:100%;height:auto}
+.post .im{margin:20px 0;background:var(--fill-strong)}
+.post .kv{margin:0 0 20px}
+.post .gift{max-width:480px}
+.post.t .kv{margin:0 -16px 20px}
+.post .lead{font-size:16px;font-weight:700;line-height:1.6;margin:0 0 12px}
+.post .sub{color:var(--label-neutral)}
+.post ul{margin:0 0 12px;padding-left:18px}
+.post li{margin:2px 0}
+.post .nv{color:var(--accent-navy);font-weight:700}
+.post .sm{font-size:13px;line-height:1.6;color:var(--label-neutral)}
+.post a{color:var(--accent-navy)}
+/* 카드 묶음 */
+.post .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;margin:12px 0 0}
+.post .card .th{aspect-ratio:12/5;overflow:hidden;background:var(--fill-strong)}
+.post .card .th img{width:100%;height:100%;object-fit:cover}
+.post .card h3{display:flex;align-items:center;gap:8px;margin-top:10px}
+.post .card .dt{font-size:12px;line-height:1;color:var(--accent-navy);font-weight:700;margin-top:6px}
+.post .card .ds{font-size:14px;line-height:1.6;color:var(--label-neutral);margin-top:6px}
+/* 숫자 줄 */
+.post .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:12px 0 0;background:var(--bg-alternative)}
+.post .st{padding:16px}
+.post .st .k{font-size:13px;color:var(--label-neutral)}
+.post .st .v{font-size:20px;font-weight:700;line-height:1.4;margin-top:4px;font-variant-numeric:tabular-nums}
+.post .st .v s{color:var(--label-alternative);text-decoration:none;font-weight:400}
+/* 비교표 */
+.post table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;margin:8px 0 0}
+.post th{font-size:13px;font-weight:700;color:var(--label-neutral);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--line-normal)}
+.post td{padding:12px 12px 12px 0;vertical-align:top;border-bottom:1px solid var(--line-neutral)}
+.post tr:last-child td{border-bottom:0}
+.post td.k{font-weight:700;width:104px}
+.post td.o{color:var(--label-neutral)}
+.post col.c1{width:104px}
+/* 달라진 점 */
+.post .pts{margin:12px 0 0;padding:0;list-style:none}
+.post .pts li{display:grid;grid-template-columns:28px 1fr;gap:0 4px;margin:0 0 16px}
+.post .pts .n{font-weight:700;color:var(--accent-navy);font-variant-numeric:tabular-nums}
+.post .pts b{display:block}
+.post .pts span{color:var(--label-neutral);font-size:14px;line-height:1.6}
+/* 일정 */
+.post .tl{margin:12px 0 0}
+.post .row{display:grid;grid-template-columns:88px 1fr;gap:0 20px;padding:20px 0;border-bottom:1px solid var(--line-neutral)}
+.post .row:first-child{padding-top:0}
+.post .row:last-child{border-bottom:0}
+.post .row .d{font-size:16px;font-weight:700;color:var(--accent-navy);line-height:1.45;font-variant-numeric:tabular-nums}
+.post .row .d small{display:block;font-size:12px;font-weight:400;color:var(--label-alternative)}
+.post .bn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.post .bn img{background:var(--fill-strong);aspect-ratio:12/5;object-fit:cover}
+.post .bn.nat img{aspect-ratio:auto}
+.post .bn.one{grid-template-columns:1fr 1fr}
+.post .strip{margin:0 0 8px}
+.post .strip:last-of-type{margin-bottom:12px}
+.post .row ul{margin:0}
+.post .wide{overflow-x:auto;margin:20px 0}
+/* 유형 칩 */
+.post .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.post .chips a{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line-normal);color:var(--label-neutral);font-size:13px;text-decoration:none}
+.post .ty{padding:24px 0;border-bottom:1px solid var(--line-neutral)}
+.post .ty:last-of-type{border-bottom:0}
+.post .ty h2{margin:0 0 4px}
+.post .ty .who{font-size:14px;color:var(--label-neutral);margin:0 0 12px}
+.post .ty .twin{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+.post .ty .twin img{background:var(--fill-strong);aspect-ratio:12/5;object-fit:cover}
+.post .src{margin-top:32px;padding-top:16px;border-top:1px solid var(--line-normal)}
+/* 터치 */
+.post.t{padding:0 16px}
+.post.t .ph{padding:16px 0}
+.post.t .tt{font-size:20px;line-height:1.4;align-items:flex-start}
+.post.t .tt .bdg{margin-top:5px}
+.post.t .bo{font-size:16px}
+.post.t p{margin-bottom:16px}
+.post.t h2{font-size:17px}
+.post.t h3{font-size:16px}
+.post.t .cards{grid-template-columns:1fr;gap:24px}
+.post.t .card .ds{font-size:15px}
+.post.t .stats{grid-template-columns:1fr 1fr}
+.post.t .row{grid-template-columns:1fr;gap:8px}
+.post.t .bn.one{grid-template-columns:1fr}
+.post.t .ty .twin{grid-template-columns:1fr;gap:12px}
+.post.t .chips a{height:32px;border-radius:16px;padding:0 14px;font-size:14px;margin:6px 0}
+.post.t .wide img{width:auto;height:180px;max-width:none}
+.post.t .cmp{margin:8px 0 0}
+.post.t .cmp div{padding:12px 0;border-bottom:1px solid var(--line-neutral);font-size:15px;line-height:1.6}
+.post.t .cmp div:last-child{border-bottom:0}
+.post.t .cmp b{display:block}
+.post.t .cmp .o{color:var(--label-neutral)}
+.post.t .cmp .o,.post.t .cmp .n2{display:grid;grid-template-columns:40px 1fr}
+.post.t .cmp .w{display:block;font-size:13px;color:var(--label-alternative)}
+.post.t .cmp .w.y{color:var(--accent-navy);font-weight:700}
+
+body{background:var(--bg-normal);color:var(--label-normal)}
+/* 시안 전환 탭 (섹션 탭, §3 C) */
+.vt{position:sticky;top:0;z-index:2;background:var(--bg-normal);display:flex;border-bottom:2px solid var(--fill-normal)}
+.vt button{flex:0 0 134px;height:44px;border:0;background:none;font:inherit;letter-spacing:inherit;font-size:16px;font-weight:700;color:var(--label-assistive);border-bottom:2px solid var(--line-normal);margin-bottom:-2px;cursor:pointer;padding:0}
+.vt button[aria-selected=true]{color:var(--label-normal);border-bottom-color:var(--primary-strong)}
+.vt button:focus-visible{outline:2px solid var(--primary-normal);outline-offset:-2px}
+.wrap{max-width:728px;margin:0 auto;padding-bottom:32px}
+.wrap.t .vt{padding:0 16px}
+.wrap.t .vt button{flex:1 1 0;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="vt" role="tablist" id="vt"></div>
+  <div id="view" role="tabpanel"></div>
+</div>
+<script>
+{
+const SRC=k=>"images/"+k+".jpg";
+const I=k=>`<img data-k="${k}" alt="">`;
+const SRC_OFF='https://maplestory.nexon.com/promotion/event/2026/20261112/event01';
+const head=(t,badge)=>`<div class="ph"><h1 class="tt"><span class="bdg">공지</span><span>${t}</span></h1><div class="meta"><b>게임TF</b><span>2026.12.14 10:30</span></div></div>`;
+const src=()=>`<div class="src sm">정리 출처: <a href="${SRC_OFF}">넥슨 SELECTION 쇼케이스 페이지</a>, 쇼케이스 방송 화면과 로드맵<br>세부 수치와 날짜는 넥슨 공식 공지에서 바뀔 수 있어요</div>`;
+
+/* 시안 A: 한눈에 요약 */
+const CARDS=[
+ ['b_exp','최고 레벨 350','12.17','299에서 300 필요 경험치 약 26.7% 감소','300 이후 프라임 어센틱 심볼, 한계 수련',1],
+ ['r_havoc','신규 보스 하보크','2.18','300레벨부터, 최대 3인 최상위 보스','250제 포켓 장신구 울부짖는 우레',1],
+ ['r_mech','메카닉 리마스터','12.17','두 버전을 탱크모드 기준으로 통합','메소로 사는 스킨 시스템 도입',0],
+ ['r_free','자유전직','1.21','전직권 5만 넥슨캐시, 1년에 한 번 판매','직업 체험으로 260레벨 스킬 미리 써 보기',1],
+ ['r_assem','어셈블 스킬','1.21','4th 스킬 코어, 무적과 절대 바인드','HEXA 스탯 코어 IV는 12.17에 먼저 열려요',1],
+ ['b_chal5','챌린저스 월드 시즌 5','12.17','3개월 운영, 시즌 보스 힐데','육성 보상을 모든 월드에서 받는 서플라이',0],
+ ['r_ow1','오버워치 콜라보','12.17, 24주년','출석으로 치장과 경험치 보상','24주년에 2차 콜라보 예정',1],
+ ['b_winter','겨울 이벤트와 버닝','12.17','사막에 눈이 내리면, 8주 진행','버닝 4종, 챌섭 전용 HEXA 버닝 신규',0]];
+const A=t=>head('SELECTION 쇼케이스 한눈에 보기')+`<div class="kv">${I('o_kv')}</div><div class="bo">
+<p class="lead">최고 레벨이 350으로 열리고, 직업을 바꿀 수 있게 돼요.</p>
+<p class="sub">12월 12일 킨텍스에서 열린 겨울 쇼케이스 SELECTION의 핵심만 모았어요.</p>
+<div class="${t?'wide':'im'}">${I('r_full')}</div>
+<h2>꼭 알아야 할 8가지</h2>
+<div class="cards">${CARDS.map(c=>`<div class="card"><div class="th">${I(c[0])}</div><h3>${c[1]}${c[5]?'<span class="bdg new">NEW</span>':''}</h3><div class="dt">${c[2]}</div><div class="ds">${c[3]}<br>${c[4]}</div></div>`).join('')}</div>
+<h2>그 밖의 개편</h2>
+<ul><li>챔피언 레이드가 챔피언 럼블(펀치킹)로 바뀌어요</li><li>경매장 월드 통합 거래에 소비, 기타, 설치 아이템 추가</li><li>재사용 대기시간 즐겨찾기, 스킬별 이펙트 투명도 설정</li><li>키세팅 추출과 붙여넣기, 길드 인원 200명</li><li>유니온 아티팩트 기간 삭제, 루나 셰이프로 펫 외형 변경</li><li>전문 기술 개편, 290레벨 이상은 신규 제작 재료 획득</li></ul>
+<h2>쇼케이스 선물</h2>
+<p>12월 30일(수) 오후 11시 59분까지 받을 수 있어요.</p>
+<ul><li><b>12월 12일(토) 오후 8시부터</b>: 마네킹/슬롯 확장 선택권 2개, 솔 에르다/솔 에르다 조각 선택권 3개, 경험치 4배 쿠폰(30분) 2개</li><li><b>12월 17일(목) 점검 이후부터</b>: SELECTION 훈장 교환권, SELECTION 데미지스킨(유닛), SELECTION 포스터 교환권, 상급 EXP 교환권 2,000개, 크림슨 메카베리 농장 입장권</li></ul>
+<div class="im gift">${I('o_reward')}</div>
+${src()}</div>`;
+
+/* 시안 B: 작년 vs 올해 */
+const CMP=[
+ ['행사','2025.12.13 메가박스 코엑스<br>연말 시상식 콘셉트, 초청 유저','2026.12.12 킨텍스 제2전시장<br>유저 투표로 고르는 셀렉션 콘셉트'],
+ ['최고 레벨','300 유지<br>275레벨 이상 성장 완화','350으로 확장<br>299에서 300 경험치 약 26.7% 감소'],
+ ['신규 지역','기어드락 (300 전 마지막 지역)','울티마 폴리스 (300)<br>안타카 (305)'],
+ ['신규 보스','찬란한 흉성 (280)<br>유피테르 (295)','하보크 (300, 최대 3인)'],
+ ['6차 전직','솔 헤카테 (2nd 공용 코어)<br>데스티니 무기 2차 해방','어셈블 스킬 (4th 스킬 코어)<br>HEXA 스탯 코어 IV'],
+ ['리마스터','키네시스','메카닉 + 스킨 시스템'],
+ ['직업 선택','신규 캐릭터 육성 지원 중심','자유전직, 직업 체험 시스템'],
+ ['챌린저스 월드','시즌 3, 4개월<br>시즌 보스 카이','시즌 5, 3개월<br>시즌 보스 힐데, 길드 아레나'],
+ ['버닝','하이퍼 버닝 MAX, 버닝 BEYOND,<br>아이템 버닝 PLUS','위 3종 강화<br>+ 챌섭 전용 HEXA 버닝'],
+ ['겨울 이벤트','환영이 내리는 밤','사막에 눈이 내리면'],
+ ['콜라보','롯데월드 (다음 해 4월)','오버워치 (12월 1차, 24주년 2차)'],
+ ['편의 개선','보이스 챗, 버프 매니저,<br>월드 메소 통합','경매장 거래 확장, 키세팅 복사,<br>쿨타임 즐겨찾기']];
+const STATS=[['최고 레벨','300','350'],['신규 보스','2종','1종'],['챌섭 시즌 기간','4개월','3개월'],['버닝 이벤트','3종','4종']];
+const B=t=>head('작년 CROWN과 올해 SELECTION, 뭐가 달라졌나')+`<div class="kv">${I('o_kv')}</div><div class="bo">
+<p class="lead">작년엔 300까지 가는 길을 넓혔고, 올해는 300 다음을 열었어요.</p>
+<p class="sub">2025 겨울 CROWN과 2026 겨울 SELECTION 발표를 항목별로 나란히 놓았어요.</p>
+<div class="stats">${STATS.map(s=>`<div class="st"><div class="k">${s[0]}</div><div class="v"><s>${s[1]} →</s> ${s[2]}</div></div>`).join('')}</div>
+<h2>달라진 점 3가지</h2>
+<ol class="pts">
+<li><span class="n">1</span><div><b>성장의 끝이 300에서 350으로</b><span>작년은 링크 3레벨, 성장 비약으로 300 전 구간을 덜어 냈어요. 올해는 상한을 열고 300 이후 성장 요소를 새로 넣었어요.</span></div></li>
+<li><span class="n">2</span><div><b>캐릭터 대신 직업을 바꾸는 쪽으로</b><span>작년 복귀 지원은 새 캐릭터 육성 중심이었어요. 올해는 키운 캐릭터 그대로 직업을 바꾸는 자유전직이 들어와요.</span></div></li>
+<li><span class="n">3</span><div><b>유저 투표로 정한 업데이트</b><span>메카닉 스킨, 금손 어워즈, 2nd 체인지 버닝 직업을 투표로 정했어요. 체인지 버닝은 메이린이 뽑혔어요.</span></div></li>
+</ol>
+<h2>항목별 비교</h2>
+${t?`<div class="cmp">${CMP.map(r=>`<div><b>${r[0]}</b><span class="o"><span class="w">작년</span><span>${r[1].replace(/<br>/g,', ')}</span></span><span class="n2"><span class="w y">올해</span><span>${r[2].replace(/<br>/g,', ')}</span></span></div>`).join('')}</div>`
+:`<table><colgroup><col class="c1"><col><col></colgroup><thead><tr><th>항목</th><th>2025 CROWN</th><th>2026 SELECTION</th></tr></thead><tbody>${CMP.map(r=>`<tr><td class="k">${r[0]}</td><td class="o">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`}
+<h2>올해 로드맵</h2>
+<div class="${t?'wide':'im'}">${I('r_full')}</div>
+<div class="src sm">작년 내용 출처: 2025.12.15 넥슨 CROWN 쇼케이스 발표 보도<br>올해 내용 출처: <a href="${SRC_OFF}">넥슨 SELECTION 쇼케이스 페이지</a>, 쇼케이스 방송 화면과 로드맵<br>세부 수치와 날짜는 넥슨 공식 공지에서 바뀔 수 있어요</div></div>`;
+
+/* 시안 C: 로드맵 타임라인 */
+const TL=[
+ ['12.17','목',['r_mech','r_ow1','r_hilde','r_ultima','r_hexa','b_exp'],['메카닉 리마스터, 오버워치 콜라보 1차','최고 레벨 350, 한계 수련, 신규 지역 울티마 폴리스','HEXA 스탯 코어 IV','챌린저스 월드 시즌 5, 시즌 보스 힐데','챔피언 레이드 개편, 직업 체험, 경매장 거래 확장','제네시스 패스 판매']],
+ ['1.14','수',['~b_test'],['1.21 업데이트 테스트 월드 오픈']],
+ ['1.21','목',['r_assem','r_free','!r_mskin','!r_gold'],['4th 스킬 코어 어셈블 스킬','자유전직','메카닉 신규 스킨 (투표 결과)','전문 기술 개편, 아글라이아 장신구 세트','금손 어워즈 순차 출시']],
+ ['2.4~2.6','',['~b_arena'],['챌린저스 길드 아레나 토너먼트 (상위 8개 길드)']],
+ ['2.18','목',['r_havoc','b_thunder','!r_antaka','!b_meirin'],['신규 보스 하보크','신규 장신구 울부짖는 우레','신규 지역 안타카 (305)','2nd 체인지 버닝: 메이린']],
+ ['3월','',['~b_pet'],['금손 어워즈 펫 출시']],
+ ['4월','24주년',['~r_y24','~r_ow2'],['24주년 이벤트','오버워치 콜라보 2차','금손 어워즈 헤카테 스킨 출시']]];
+const C=t=>head('SELECTION 업데이트 일정 정리 (12월~4월)')+`<div class="kv">${I('o_kv')}</div><div class="bo">
+<p class="lead">12월 17일 첫 업데이트, 2월 18일 하보크까지 이어져요.</p>
+<p class="sub">쇼케이스 로드맵을 날짜순으로 풀었어요. 날짜는 로드맵 기준이에요.</p>
+<div class="tl">${TL.map(r=>`<div class="row"><div class="d">${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</div><div>${(()=>{const g=r[2].filter(k=>!'!'.includes(k[0])),s=r[2].filter(k=>k[0]=='!');return (g.length?`<div class="bn${g.length==1?' one':''}${g[0][0]=='~'?' nat':''}">${g.map(k=>I(k.replace('~',''))).join('')}</div>`:'')+s.map(k=>`<div class="strip">${I(k.slice(1))}</div>`).join('')})()}<ul>${r[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div>
+<h2>겨울 내내 진행</h2>
+<ul><li>사막에 눈이 내리면: 8주 진행, 이후 1달은 체인지 버닝으로 이어져요</li><li>버닝 4종: 하이퍼 버닝 MAX, 버닝 비욘드 MAX, 아이템 버닝 PLUS, 챌섭 전용 HEXA 버닝</li><li>챌린저스 월드 시즌 5: 3개월</li></ul>
+<div class="bn">${I('b_winter')}${I('b_chal5')}</div>
+<h2>전체 로드맵 원본</h2>
+<div class="${t?'wide':'im'}">${I('r_full')}</div>
+${src()}</div>`.replace(/<small>(목|수)<\/small>/g,'<small>$1요일</small>');
+
+/* 시안 D: 유형별 */
+const TY=[
+ ['new','처음이거나 돌아왔다면','오랜만에 접속했거나 다른 직업이 궁금한 유저','r_free',['자유전직: 키운 캐릭터의 직업을 바꿔요 (5만 넥슨캐시, 1.21)','직업 체험: 260레벨 스킬을 모두 연 캐릭터로 미리 써 봐요','하이퍼 버닝: 260레벨까지 빠르게 성장','워밍업 챌린지: 신규 캐릭터 육성 지원','그란디스 지역 심볼 30개 추가 지급, 5차 전직 편의 개선'],'처음, 복귀'],
+ ['chal','챌린저스 월드라면','시즌 5에서 새로 시작하는 유저','b_chal5',['시즌 5는 3개월 운영, 루나 쁘띠 링크 추가','에메랄드, 마스터 티어 보상에 자유전직 관련 아이템','챌린저스 서플라이: 육성 보상을 모든 월드에서 받아요','길드 아레나: 펀치킹 점령전, 2.4~2.6 토너먼트','시즌 보스 힐데: NPC와 함께 싸워요, 선착순 이벤트 없음'],'챌린저스 월드'],
+ ['grow','280~300 성장 중이라면','300을 앞두거나 갓 넘긴 유저','b_limit',['299에서 300 필요 경험치 약 26.7% 감소, 이미 300이면 보정 지급','한계 수련: 최종 데미지 90% 감소 대신 경험치 2.5배 (최종 곱연산)','프라임 어센틱 심볼, 어센틱 스펙트럼으로 300 이후 성장','신규 지역 울티마 폴리스 (300), 안타카 (305)','사냥 특화 아글라이아 장신구, 전문 기술로 제작'],'280~300 성장'],
+ ['boss','최상위 보스에 도전한다면','주간 보스를 돌며 스펙을 올리는 유저','r_havoc',['신규 보스 하보크: 300레벨부터, 최대 3인 (2.18)','울부짖는 우레: 마도서를 대체하는 250제 포켓, 잠재능력 설정 가능','어셈블 스킬: 무적과 절대 바인드를 겸한 4th 스킬 코어','HEXA 스탯 코어 IV 개방'],'최상위 보스'],
+ ['look','메카닉이나 꾸미기가 좋다면','외형과 콜라보를 챙기는 유저','r_mech',['메카닉 리마스터: 탱크모드 기준으로 통합','스킨 시스템: 메소로 구매, 색, 프리셋, 일러스트, 보이스','오버워치 콜라보: 12월 출석 이벤트, 24주년 2차','금손 어워즈: 펫 3월, 헤카테 4월','루나 셰이프로 펫 외형 변경'],'메카닉, 꾸미기']];
+const D=t=>{const p=t?'t':'p';return head('내 플레이에 맞춰 보는 SELECTION 쇼케이스')+`<div class="kv">${I('o_kv')}</div><div class="bo">
+<p class="lead">나에게 해당하는 유형만 골라 읽어 보세요.</p>
+<div class="chips">${TY.map(y=>`<a href="#${p}-${y[0]}">${y[5]}</a>`).join('')}</div>
+${TY.map(y=>`<section class="ty" id="${p}-${y[0]}"><h2>${y[1]}</h2><p class="who">${y[2]}</p><div class="twin">${I(y[3])}<ul>${y[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></section>`).join('')}
+${src()}</div>`};
+
+const V=[['A','한눈에 요약',A],['B','작년 vs 올해',B],['C','일정 타임라인',C],['D','유형별 가이드',D]];
+const ALT={r_full:'SELECTION 쇼케이스 전체 로드맵',r_havoc:'신규 보스 하보크',r_mech:'메카닉 리마스터',r_free:'자유전직',r_assem:'어셈블 스킬',r_ow1:'메이플스토리 X 오버워치 1차',r_ow2:'메이플스토리 X 오버워치 2차',r_level:'최고 레벨 확장',r_hilde:'시즌 보스 힐데',r_ultima:'신규 지역 울티마 폴리스',r_hexa:'HEXA 스탯 코어 IV',r_test:'테스트 월드 1.14',r_mskin:'메카닉 신규 스킨 투표',r_gold:'금손 어워즈',r_arena:'길드 아레나 토너먼트',r_thunder:'신규 장신구 울부짖는 우레',r_antaka:'신규 지역 안타카',r_change:'2nd 체인지 버닝',r_y24:'메이플스토리 24주년',r_winter:'겨울 이벤트 사막에 눈이 내리면',r_burn:'버닝 패키지',b_exp:'최고 레벨 확장 경험치 변경',b_gift:'SELECTION 쇼케이스 선물',b_chal5:'챌린저스 월드 시즌 5',b_winter:'겨울 이벤트',b_pet:'금손 어워즈 펫 투표 결과',b_hecate:'금손 어워즈 헤카테 투표 결과',b_limit:'한계 수련 시스템',o_kv:'2026 WINTER SHOWCASE SELECTION',o_reward:'2026년 SELECTION 쇼케이스 선물',b_meirin:'2nd 체인지 버닝 투표 결과',b_test:'테스트 월드 오픈',b_arena:'챌린저스 길드 아레나',b_thunder:'신규 장신구 울부짖는 우레'};
+const LBL=['한눈에 요약','작년 vs 올해','업데이트 일정','유형별 가이드'],LBLS=['요약','작년 비교','일정','유형별'];
+const wrap=document.getElementById('wrap'),vt=document.getElementById('vt'),view=document.getElementById('view');
+let cur=0,tc=null;
+const keyOf=i=>'v-'+'abcd'[i];
+const draw=()=>{
+  tc=innerWidth<600;
+  wrap.classList.toggle('t',tc);
+  vt.innerHTML=V.map((v,i)=>`<button role="tab" id="tab-${i}" aria-controls="view" aria-selected="${i==cur}" tabindex="${i==cur?0:-1}">${(tc?LBLS:LBL)[i]}</button>`).join('');
+  view.innerHTML=`<article class="post${tc?' t':''}">${V[cur][2](tc?1:0)}</article>`;
+  view.setAttribute('aria-labelledby','tab-'+cur);
+  view.querySelectorAll('img[data-k]').forEach(im=>{im.src=SRC(im.dataset.k);im.alt=ALT[im.dataset.k]||'';im.loading='lazy'});
+  vt.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>go(i,true)});
+};
+const go=(i,user)=>{if(i==cur&&!user)return;cur=i;draw();if(user){scrollTo(0,0);vt.children[i].focus();try{history.replaceState(null,'','#'+keyOf(i))}catch(e){}}};
+vt.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();go((cur+(e.key=='ArrowRight'?1:3))%4,true)}});
+const fromHash=()=>{const m=location.hash.match(/^#v-([a-d])$/);if(m){cur='abcd'.indexOf(m[1])}};
+const mq=matchMedia('(prefers-color-scheme: dark)');
+const theme=()=>{const t=document.documentElement.dataset.theme;document.documentElement.classList.toggle('dark',t?t=='dark':mq.matches)};
+mq.addEventListener&&mq.addEventListener('change',theme);theme();
+fromHash();draw();
+addEventListener('hashchange',()=>{fromHash();draw()});
+let lastTc=tc;addEventListener('resize',()=>{if((innerWidth<600)!==lastTc){lastTc=innerWidth<600;draw()}});
+}
+</script>
+</body>
+</html>
